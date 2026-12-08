@@ -27,11 +27,18 @@ import org.scalatest.{BeforeAndAfter, BeforeAndAfterAll}
 import org.scalatest.flatspec.AnyFlatSpec
 //import io.jvm.uuid.UUID
 import play.api.libs.json.Json
+import com.ideal.linked.common.DeploymentConverter.conf
+import com.ideal.linked.toposoid.common.security.RsaUtils
+import com.ideal.linked.toposoid.protocol.model.redis.KeyValueStoreInfo
+import com.ideal.linked.toposoid.common.ToposoidUtils
 
 
 class Sentence2Neo4jTransformerEnglishTest extends AnyFlatSpec with BeforeAndAfter with BeforeAndAfterAll {
 
-  val transversalState:TransversalState = TransversalState(userId="test-user", username="guest", roleId=0, csrfToken = "")
+  val apiToken = "hauApeYNdWgUg4Td0mT38d/TKx1hWX2QdbRc2kXPRi7iYIW9X+SmhnmivFuiPsLNOzaeIDPCpopZaMQE8JCkAA=="
+  val transversalStateOnInitialState = TransversalState(userId="ossuser", username="guest", roleId=0, csrfToken = RsaUtils.encrypt("ossuser"+apiToken))
+  val transversalState = TransversalState(userId="ossuser", username="guest", roleId=0, csrfToken = apiToken)
+  val transversalStateStr = Json.toJson(transversalState).toString
 
 
   before {
@@ -39,11 +46,25 @@ class Sentence2Neo4jTransformerEnglishTest extends AnyFlatSpec with BeforeAndAft
   }
 
   override def beforeAll(): Unit = {
+    val tokenInfo = KeyValueStoreInfo(identifier = transversalState.userId, key = "TOPOSOID_API_TOKEN", value = "")
+    val responseJson = ToposoidUtils.callComponent(
+      Json.toJson(tokenInfo).toString(),
+      conf.getString("TOPOSOID_IN_MEMORY_DB_WEB_HOST"),
+      conf.getString("TOPOSOID_IN_MEMORY_DB_WEB_PORT"),
+      "getData",
+      transversalStateOnInitialState)    
     TestUtilsEx.deleteNeo4JAllData(transversalState)
   }
 
   override def afterAll(): Unit = {
     TestUtilsEx.deleteNeo4JAllData(transversalState)
+    val tokenInfo = KeyValueStoreInfo(identifier = transversalState.userId, key = "TOPOSOID_API_TOKEN", value = "")
+    val responseJson = ToposoidUtils.callComponent(
+      Json.toJson(tokenInfo).toString(),
+      conf.getString("TOPOSOID_IN_MEMORY_DB_WEB_HOST"),
+      conf.getString("TOPOSOID_IN_MEMORY_DB_WEB_PORT"),
+      "removeData",
+      transversalState)    
   }
 
   "The list of english sentences" should "be properly registered in the knowledge database and searchable." in {

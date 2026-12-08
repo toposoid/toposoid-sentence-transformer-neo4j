@@ -18,4 +18,5 @@ RUN apt-get update \
 && cd toposoid-sentence-transformer-neo4j \
 && git pull \
 && git fetch origin ${TARGET_BRANCH} \
-&& git checkout ${TARGET_BRANCH}
+&& git checkout ${TARGET_BRANCH} \
+&& mkdir -p /tmp/share
