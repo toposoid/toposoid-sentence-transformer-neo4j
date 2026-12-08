@@ -15,11 +15,20 @@ services:
       - TOPOSOID_COMMON_NLP_JP_WEB_PORT=9006
       - TOPOSOID_COMMON_NLP_EN_WEB_HOST=toposoid-common-nlp-english-web
       - TOPOSOID_COMMON_NLP_EN_WEB_PORT=9008
+      - TOPOSOID_IN_MEMORY_DB_WEB_HOST=data-accessor-redis-web 
+      - TOPOSOID_IN_MEMORY_DB_WEB_PORT=9015 
+    depends_on:
+      - data-accessor-redis-web
+    volumes:
+      - keyshare:/tmp/share    
+
   toposoid-sentence-parser-japanese-web:
     image: toposoid/toposoid-sentence-parser-japanese-web:0.7-SNAPSHOT
     environment:
       - PRIVATE_IP_ADDRESS=toposoid-sentence-parser-japanese-web
       - PLAY_HTTP_PORT=9001
+      - TOPOSOID_IN_MEMORY_DB_WEB_HOST=data-accessor-redis-web 
+      - TOPOSOID_IN_MEMORY_DB_WEB_PORT=9015 
     ports:
       - 9001:9001
   toposoid-common-nlp-japanese-web:
@@ -33,6 +42,8 @@ services:
       - TOPOSOID_SENTENCEBERT_MODEL_JP=sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
       - SENTENCE_TRANSFORMERS_HOME=./models
       - PLAY_HTTP_PORT=9006
+      - TOPOSOID_IN_MEMORY_DB_WEB_HOST=data-accessor-redis-web 
+      - TOPOSOID_IN_MEMORY_DB_WEB_PORT=9015 
     ports:
       - 9006:9006
   toposoid-sentence-parser-english-web:
@@ -42,6 +53,8 @@ services:
       - PLAY_HTTP_PORT=9007
       - TOPOSOID_CORENLP_HOST=corenlp
       - TOPOSOID_PARSER_SPACY_MODEL_EN=en_core_web_md
+      - TOPOSOID_IN_MEMORY_DB_WEB_HOST=data-accessor-redis-web 
+      - TOPOSOID_IN_MEMORY_DB_WEB_PORT=9015 
     ports:
       - 9007:9007
   toposoid-common-nlp-english-web:
@@ -55,6 +68,8 @@ services:
       - TOPOSOID_SENTENCEBERT_MODEL_EN=sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
       - SENTENCE_TRANSFORMERS_HOME=./models
       - PLAY_HTTP_PORT=9008
+      - TOPOSOID_IN_MEMORY_DB_WEB_HOST=data-accessor-redis-web 
+      - TOPOSOID_IN_MEMORY_DB_WEB_PORT=9015 
     ports:
       - 9008:9008
   corenlp:
@@ -88,5 +103,29 @@ services:
       - PRIVATE_IP_ADDRESS=data-accessor-neo4j-web
       - TOPOSOID_GRAPHDB_HOST=neo4j
       - PLAY_HTTP_PORT=9005
+      - TOPOSOID_IN_MEMORY_DB_WEB_HOST=data-accessor-redis-web 
+      - TOPOSOID_IN_MEMORY_DB_WEB_PORT=9015 
     ports:
       - 9005:9005
+  redis:
+    #restart: always
+    image: redis:7.2
+    ports:
+      - "6379:6379"
+
+  data-accessor-redis-web:
+    image: toposoid/data-accessor-redis-web:0.7-SNAPSHOT
+    environment:
+      - PRIVATE_IP_ADDRESS=data-accessor-redis-web
+      - TOPOSOID_IN_MEMORY_DB_HOST=redis
+      - TOPOSOID_IN_MEMORY_DB_PORT=6379
+      - PLAY_HTTP_PORT=9015
+    ports:
+      - "9015:9015"
+    depends_on:
+      - redis
+    volumes:
+      - keyshare:/tmp/share   
+        
+volumes:
+  keyshare:
