@@ -5,6 +5,7 @@ This library is mainly used by toposoid developer in Toposoid projects.
 Toposoid is a knowledge base construction platform.(see [Toposoid　Root Project](https://github.com/toposoid/toposoid.git))
 
 [![Build](https://github.com/toposoid/toposoid-sentence-transformer-neo4j/actions/workflows/action-main.yml/badge.svg)](https://github.com/toposoid/toposoid-sentence-transformer-neo4j/actions/workflows/action-main.yml)
+
 ## Requirements
 * Scala version 3.3.6   
 * Sbt version 1.9.0
