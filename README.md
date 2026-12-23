@@ -4,12 +4,12 @@ Use Neo4J as the knowledge database.
 This library is mainly used by toposoid developer in Toposoid projects.
 Toposoid is a knowledge base construction platform.(see [Toposoid　Root Project](https://github.com/toposoid/toposoid.git))
 
-[![Unit Test](https://github.com/toposoid/toposoid-sentence-transformer-neo4j/actions/workflows/action.yml/badge.svg)](https://github.com/toposoid/toposoid-sentence-transformer-neo4j/actions/workflows/action.yml)
+[![Build](https://github.com/toposoid/toposoid-sentence-transformer-neo4j/actions/workflows/action-main.yml/badge.svg)](https://github.com/toposoid/toposoid-sentence-transformer-neo4j/actions/workflows/action-main.yml)
 
 ## Requirements
-* Scala version 2.13.x,   
+* Scala version 3.3.6   
 * Sbt version 1.9.0
-* [KNP 4.19](https://nlp.ist.i.kyoto-u.ac.jp/?KNP)
+* [KNP 5.0](https://github.com/ku-nlp/knp/)
 
 ## Recommended environment For Standalone
 * Required: at least 8GB of RAM
@@ -20,6 +20,8 @@ Toposoid is a knowledge base construction platform.(see [Toposoid　Root Project
     * toposoid/toposoid-sentence-parser-english-web
     * toposoid/toposoid-common-nlp-english-web
     * toposoid/corenlp
+    * data-accessor-redis-web
+    * data-accessor-neo4j-web
     * neo4j
 
 ## Setup For Standalone
