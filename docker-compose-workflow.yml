@@ -1,7 +1,7 @@
 version: '3'
 services:
   toposoid-sentence-transformer-neo4j:
-    image: toposoid-sentence-transformer-neo4j:0.7-SNAPSHOT
+    image: toposoid-sentence-transformer-neo4j:0.7
     tty: true
     environment:
       - TOPOSOID_GRAPHDB_HOST=neo4j
@@ -15,24 +15,24 @@ services:
       - TOPOSOID_COMMON_NLP_JP_WEB_PORT=9006
       - TOPOSOID_COMMON_NLP_EN_WEB_HOST=toposoid-common-nlp-english-web
       - TOPOSOID_COMMON_NLP_EN_WEB_PORT=9008
-      - TOPOSOID_IN_MEMORY_DB_WEB_HOST=data-accessor-redis-web 
-      - TOPOSOID_IN_MEMORY_DB_WEB_PORT=9015 
+      - TOPOSOID_IN_MEMORY_DB_WEB_HOST=data-accessor-redis-web
+      - TOPOSOID_IN_MEMORY_DB_WEB_PORT=9015
     depends_on:
       - data-accessor-redis-web
     volumes:
-      - keyshare:/tmp/share    
+      - keyshare:/tmp/share
 
   toposoid-sentence-parser-japanese-web:
-    image: toposoid/toposoid-sentence-parser-japanese-web:0.7-SNAPSHOT
+    image: toposoid/toposoid-sentence-parser-japanese-web:0.7
     environment:
       - PRIVATE_IP_ADDRESS=toposoid-sentence-parser-japanese-web
       - PLAY_HTTP_PORT=9001
-      - TOPOSOID_IN_MEMORY_DB_WEB_HOST=data-accessor-redis-web 
-      - TOPOSOID_IN_MEMORY_DB_WEB_PORT=9015 
+      - TOPOSOID_IN_MEMORY_DB_WEB_HOST=data-accessor-redis-web
+      - TOPOSOID_IN_MEMORY_DB_WEB_PORT=9015
     ports:
       - 9001:9001
   toposoid-common-nlp-japanese-web:
-    image: toposoid/toposoid-common-nlp-japanese-web:0.7-SNAPSHOT-lowspec
+    image: toposoid/toposoid-common-nlp-japanese-web:0.7-lowspec
     environment:
       - PRIVATE_IP_ADDRESS=toposoid-common-nlp-japanese-web
       - TOPOSOID_SYNONYM_NOUN_SIMILARITY_THRESHHOLD_JP=0.52
@@ -42,23 +42,23 @@ services:
       - TOPOSOID_SENTENCEBERT_MODEL_JP=sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
       - SENTENCE_TRANSFORMERS_HOME=./models
       - PLAY_HTTP_PORT=9006
-      - TOPOSOID_IN_MEMORY_DB_WEB_HOST=data-accessor-redis-web 
-      - TOPOSOID_IN_MEMORY_DB_WEB_PORT=9015 
+      - TOPOSOID_IN_MEMORY_DB_WEB_HOST=data-accessor-redis-web
+      - TOPOSOID_IN_MEMORY_DB_WEB_PORT=9015
     ports:
       - 9006:9006
   toposoid-sentence-parser-english-web:
-    image: toposoid/toposoid-sentence-parser-english-web:0.7-SNAPSHOT-lowspec
+    image: toposoid/toposoid-sentence-parser-english-web:0.7-lowspec
     environment:
       - PRIVATE_IP_ADDRESS=toposoid-sentence-parser-english-web
       - PLAY_HTTP_PORT=9007
       - TOPOSOID_CORENLP_HOST=corenlp
       - TOPOSOID_PARSER_SPACY_MODEL_EN=en_core_web_md
-      - TOPOSOID_IN_MEMORY_DB_WEB_HOST=data-accessor-redis-web 
-      - TOPOSOID_IN_MEMORY_DB_WEB_PORT=9015 
+      - TOPOSOID_IN_MEMORY_DB_WEB_HOST=data-accessor-redis-web
+      - TOPOSOID_IN_MEMORY_DB_WEB_PORT=9015
     ports:
       - 9007:9007
   toposoid-common-nlp-english-web:
-    image: toposoid/toposoid-common-nlp-english-web:0.7-SNAPSHOT-lowspec
+    image: toposoid/toposoid-common-nlp-english-web:0.7-lowspec
     environment:
       - PRIVATE_IP_ADDRESS=toposoid-common-nlp-english-web
       - TOPOSOID_SYNONYM_NOUN_SIMILARITY_THRESHHOLD_EN=0.52
@@ -68,8 +68,8 @@ services:
       - TOPOSOID_SENTENCEBERT_MODEL_EN=sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
       - SENTENCE_TRANSFORMERS_HOME=./models
       - PLAY_HTTP_PORT=9008
-      - TOPOSOID_IN_MEMORY_DB_WEB_HOST=data-accessor-redis-web 
-      - TOPOSOID_IN_MEMORY_DB_WEB_PORT=9015 
+      - TOPOSOID_IN_MEMORY_DB_WEB_HOST=data-accessor-redis-web
+      - TOPOSOID_IN_MEMORY_DB_WEB_PORT=9015
     ports:
       - 9008:9008
   corenlp:
@@ -79,7 +79,7 @@ services:
     environment:
       - TOPOSOID_JVM_XMS=512m
       - TOPOSOID_JVM_XMX=2g
-      - TOPOSOID_JVM_XSS=512k              
+      - TOPOSOID_JVM_XSS=512k
   neo4j:
     image: neo4j:4.4.23
     ports:
@@ -98,13 +98,13 @@ services:
       - NEO4J_dbms_default__database=neo4j
       - NEO4J_AUTH=neo4j/p@ssw0rd
   data-accessor-neo4j-web:
-    image: toposoid/data-accessor-neo4j-web:0.7-SNAPSHOT
+    image: toposoid/data-accessor-neo4j-web:0.7
     environment:
       - PRIVATE_IP_ADDRESS=data-accessor-neo4j-web
       - TOPOSOID_GRAPHDB_HOST=neo4j
       - PLAY_HTTP_PORT=9005
-      - TOPOSOID_IN_MEMORY_DB_WEB_HOST=data-accessor-redis-web 
-      - TOPOSOID_IN_MEMORY_DB_WEB_PORT=9015 
+      - TOPOSOID_IN_MEMORY_DB_WEB_HOST=data-accessor-redis-web
+      - TOPOSOID_IN_MEMORY_DB_WEB_PORT=9015
     ports:
       - 9005:9005
   redis:
@@ -114,7 +114,7 @@ services:
       - "6379:6379"
 
   data-accessor-redis-web:
-    image: toposoid/data-accessor-redis-web:0.7-SNAPSHOT
+    image: toposoid/data-accessor-redis-web:0.7
     environment:
       - PRIVATE_IP_ADDRESS=data-accessor-redis-web
       - TOPOSOID_IN_MEMORY_DB_HOST=redis
@@ -125,7 +125,7 @@ services:
     depends_on:
       - redis
     volumes:
-      - keyshare:/tmp/share   
-        
+      - keyshare:/tmp/share
+
 volumes:
   keyshare:
